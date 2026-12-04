@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon/favicon-16x16.png">
+
+    <link rel="stylesheet" href="forca.css">
+    
+    <script src="forca.js" defer></script>
+    
+    <title>Forca</title>
+</head>
+<body>
+    <section class="container">
+        <header>
+            <div class="tentativasArea hide">
+                <div class="tentativaLetra">
+                    <input type="text" name="tentativa-letra" id="txtTentarLetra" disabled>
+                    <button type="button" onclick="tentarLetra()" id="btnTentarLetra" disabled>Tentar Letra</button>
+                </div>
+                <div class="tentativaPalavra">
+                    <input type="text" name="tentativa-palavra" id="txtTentarPalavra" disabled>
+                    <button type="button" onclick="tentarPalavra()" id="btnTentarPalavra" disabled>Tentar Palavra</button>
+                </div>
+            </div>
+            <div class="funcoesArea ">
+                <button type="button" onclick="iniciarJogo()">Começar</button>
+                <div class="bototesFuncoes hide">
+                    <button type="button" onclick="pedirDica()" disabled>Dica</button>
+                    <button type="button" onclick="desistirJogo()" disabled>Desistir</button>
+                </div>
+            </div>
+            <div class="infoSuperiorArea hide">
+                <p id="vidasRestantes">Você Possui X vidas restantes!</p>
+                <p id="dicasRestantes">Você Possui X dicas restantes!</p>
+            </div>
+        </header>
+
+        <div class="forcaArea">
+            <div class="imagemForca">
+                <img src="./img/forca.png" alt="Forca">
+            </div>
+            <div class="infosForca">
+                <h3 class="hide" id="perdeuInfo">Você perdeu!</h3>
+                <h3 id="forcaTexto">Seu item aparecerá aqui!</h3>
+            </div>
+        </div>
+
+        <footer>
+            <div class="infosInferiorArea hide">
+                <h4 id="erradasInfo">Letras Tentadas:</h4>
+                <p id="listaErradas"></p>
+            </div>
+        </footer>
+
+    </section>
+</body>
+</html>
