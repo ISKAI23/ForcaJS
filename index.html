@@ -15,23 +15,24 @@
     <title>Forca</title>
 </head>
 <body>
+
     <section class="container">
         <header>
             <div class="tentativasArea hide">
                 <div class="tentativaLetra">
-                    <input type="text" name="tentativa-letra" id="txtTentarLetra" disabled>
+                    <input type="text" name="tentativa-letra" id="txtTentarLetra" maxlength="1">
                     <button type="button" onclick="tentarLetra()" id="btnTentarLetra" disabled>Tentar Letra</button>
                 </div>
                 <div class="tentativaPalavra">
-                    <input type="text" name="tentativa-palavra" id="txtTentarPalavra" disabled>
+                    <input type="text" name="tentativa-palavra" id="txtTentarPalavra">
                     <button type="button" onclick="tentarPalavra()" id="btnTentarPalavra" disabled>Tentar Palavra</button>
                 </div>
             </div>
             <div class="funcoesArea ">
-                <button type="button" onclick="iniciarJogo()">Começar</button>
+                <button type="button" onclick="iniciarJogo()" id="btnIniciar">Começar</button>
                 <div class="bototesFuncoes hide">
-                    <button type="button" onclick="pedirDica()" disabled>Dica</button>
-                    <button type="button" onclick="desistirJogo()" disabled>Desistir</button>
+                    <button type="button" onclick="pedirDica()" id="btnDica" disabled>Dica</button>
+                    <button type="button" onclick="desistirJogo()" id="btnDesistir" disabled>Desistir</button>
                 </div>
             </div>
             <div class="infoSuperiorArea hide">
@@ -45,7 +46,7 @@
                 <img src="./img/forca.png" alt="Forca">
             </div>
             <div class="infosForca">
-                <h3 class="hide" id="perdeuInfo">Você perdeu!</h3>
+                <h3 class="hide" id="perdeuInfo">Você perdeu! O item sorteado era:</h3>
                 <h3 id="forcaTexto">Seu item aparecerá aqui!</h3>
             </div>
         </div>
