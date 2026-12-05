@@ -49,7 +49,7 @@ function normalizaPalavra(palavra){
     return palavra.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")
 }
 
-function inputNaoVazio(input, button){
+function inputNaoVazio(input){
     const regex = /[a-zA-Z0-9]/;
     let valorInput = input.value;
 
@@ -57,7 +57,7 @@ function inputNaoVazio(input, button){
     let achandoBotao = divPai.querySelector("button");
 
     if (!regex.test(valorInput)){
-        console.log(`Substituindo o valor: ${valorInput} por "" (Vazio)`)
+        // console.log(`Substituindo o valor: ${valorInput} por "" (Vazio)`)
         valorInput = ""
         addDisabled(achandoBotao)
     }
@@ -87,6 +87,7 @@ let incognita;
 let resultado;
 let vidas;
 let dicas;
+let palavrasAcertadas = 0
 
 // Mecânicas do Jogo
 
@@ -102,6 +103,7 @@ function atualizaInfoSuperior(lifes, hints=hints){
 function lose(){
     vidas = 0;
     dicas = 0;
+    palavrasAcertadas = 0;
 
     addDisabled(btnDica, btnDesistir);
     addHide(divTentativasArea, divInfoSuperiorArea, divBototesFuncoes, divInfosInferiorArea, contemNumero);
@@ -116,6 +118,7 @@ function lose(){
 function win(){
     vidas = 0;
     dicas = 0;
+    palavrasAcertadas = 0;
 
     perdeuInfo.textContent = "Você acertou! Parabéns! O item sorteado era:"
 
@@ -151,12 +154,12 @@ async function iniciarJogo() {
         const result = await response.json();
 
         const indexRandom = Math.floor(Math.random() * result.length);
-        objSorteado = result[19];
+        objSorteado = result[20];
         textoSorteado = objSorteado.item;
         textoNormalizado = normalizaPalavra(textoSorteado);
         letrasTextoArr = textoNormalizado.split("");
-        palavrasTextoArr = textoNormalizado.split(/[\s-]+/);
-        incognita = textoNormalizado.replace(/[a-zA-z0-9]/g, "_");
+        palavrasTextoArr = textoSorteado.split(/[\s-]+/);
+        incognita = textoSorteado.replace(/[a-zA-ZÀ-ÿ0-9]/g, "_");
 
         if(/[\d+]/g.test(textoSorteado)) removeHide(contemNumero)
 
@@ -174,9 +177,9 @@ async function iniciarJogo() {
 
         forcaTexto.textContent = incognita
 
-        console.log(`objSorteado: ${objSorteado.item}`);
+        // console.log(`objSorteado: ${objSorteado.item}`);
         console.log(`textoNormalizado: ${textoNormalizado}`);
-        console.log(`incognita: ${incognita}`);
+        // console.log(`incognita: ${incognita}`);
 
     } catch (error) {
         console.error(error.message);
@@ -231,24 +234,53 @@ function tentarLetra(){
 }
 
 function tentarPalavra(){
+
     checkVidas(vidas);
 
     let palavraEscolhida = normalizaPalavra(txtTentarPalavra.value);
+    console.log(`palavrasTextoArr: ${palavrasTextoArr}`)
+    // console.log(`typeof palavraEscolhida: ${typeof(palavraEscolhida)}`)
 
-    let arrayTemp = []
+    // console.log(`array temp: ${arrayTemp}`)
 
-    resultado = incognita.split(" ");
-    console.log(incognita)
+    let palavrasHashArr = palavrasTextoArr.map(palavra => "_".repeat(palavra.length));
 
-    if (palavraEscolhida === textoNormalizado) win(); 
-
-    else{
-        vidas-=3;
-        atualizaInfoSuperior(vidas, dicas);
-    }
-
+    // resultado = incognita.split(" ");
+    console.log(`resultado: ${resultado}`)
     
-    // if(textoNormalizado.includes(palavraEscolhida)){
+    if(palavrasAcertadas != palavrasTextoArr.length){
+        if  win(); 
+        
+        palavrasTextoArr.forEach((palavra, index) => {
+            // console.log(`Type of: ${typeof(palavra)} - palavra: ${palavra} - index ${index}`)
+            if(palavraEscolhida == normalizaPalavra(palavra)){
+                palavrasHashArr[index] = palavrasTextoArr[index]
+                palavrasAcertadas++;
+                console.log(`resultado novo: ${palavrasHashArr}`)
+            }    
+        })
+
+        // incognita = resultado.join("");
+        console.log(`incognita nova: ${incognita}`);
+        forcaTexto.textContent = incognita;
+    }
+    
+    if (palavraEscolhida === textoNormalizado || palavrasAcertadas == palavrasTextoArr.length) win();
+
+    console.log(`QTD de Palavras no Sorteio: ${palavrasTextoArr.length}`)
+    console.log(`N° de Palavras Acertadas: ${palavrasAcertadas}`)
+
+    txtTentarPalavra.value = "";
+    addDisabled(btnTentarPalavra);
+
+    resultado = [];
+}
+
+
+
+
+
+// if(textoNormalizado.includes(palavraEscolhida)){
     //     palavrasTextoArr.forEach((palavra, index) => {
     //             if (palavraEscolhida == palavra.toLowerCase()) {
     //                 console.log(`Achou a(s) palavra(s) no(s) index(es): ${index}`)
@@ -268,10 +300,3 @@ function tentarPalavra(){
             
     //         console.log(`resultado: ${incognita}`);
     // }
-
-    txtTentarPalavra.value = "";
-    addDisabled(btnTentarPalavra);
-
-    resultado = [];
-}
-
